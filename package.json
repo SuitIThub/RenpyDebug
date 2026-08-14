@@ -1,0 +1,190 @@
+{
+  "name": "renpy-debug",
+  "displayName": "Ren'Py Debug",
+  "description": "DAP debugger for Ren'Py projects in VS Code / Cursor",
+  "version": "0.1.0",
+  "publisher": "renpy-debug",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Debuggers"
+  ],
+  "keywords": [
+    "renpy",
+    "ren'py",
+    "visual novel",
+    "debugger",
+    "dap"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "workspaceContains:**/*.rpy",
+    "onDebugResolve:renpy"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "renpy",
+        "aliases": ["Ren'Py", "RenPy"],
+        "extensions": [".rpy", ".rpym"]
+      }
+    ],
+    "configuration": {
+      "title": "Ren'Py Debug",
+      "properties": {
+        "renpyDebug.sdkPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Path to the Ren'Py SDK directory (contains `renpy.exe` and `renpy/`). Prompted automatically on first debug launch if missing."
+        },
+        "renpyDebug.gameRoot": {
+          "type": "string",
+          "default": "${workspaceFolder}",
+          "markdownDescription": "Path to the Ren'Py project root (folder containing `game/`). Usually `${workspaceFolder}`."
+        },
+        "renpyDebug.debugPort": {
+          "type": "number",
+          "default": 14711,
+          "description": "TCP port for the debug bridge"
+        },
+        "renpyDebug.cleanupBridgeOnExit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Remove injected bridge files from game/_renpy_debug when debug session ends"
+        },
+        "renpyDebug.showConsole": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open a Ren'Py log console window when launching/debugging (like the Ren'Py launcher)"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "renpyDebug.launchGame",
+        "title": "Ren'Py Debug: Launch Game",
+        "icon": "$(play)"
+      },
+      {
+        "command": "renpyDebug.killGame",
+        "title": "Ren'Py Debug: Kill Game",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "renpyDebug.lintProject",
+        "title": "Ren'Py Debug: Lint Project"
+      },
+      {
+        "command": "renpyDebug.configure",
+        "title": "Ren'Py Debug: Configure Settings"
+      },
+      {
+        "command": "renpyDebug.checkEnvironment",
+        "title": "Ren'Py Debug: Check Environment"
+      },
+      {
+        "command": "renpyDebug.hotReload",
+        "title": "Ren'Py Debug: Hot Reload",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "debug/toolBar": [
+        {
+          "command": "renpyDebug.hotReload",
+          "when": "debugType == renpy",
+          "group": "navigation@50"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "renpyDebug.hotReload",
+          "when": "debugType == renpy"
+        }
+      ]
+    },
+    "breakpoints": [
+      {
+        "language": "renpy"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "renpy",
+        "label": "Ren'Py Debug",
+        "languages": ["renpy"],
+        "program": "./out/debugAdapter.js",
+        "runtime": "node",
+        "configurationAttributes": {
+          "launch": {
+            "required": [],
+            "properties": {
+              "gameRoot": {
+                "type": "string",
+                "description": "Path to the Ren'Py project root (folder containing game/)",
+                "default": "${config:renpyDebug.gameRoot}"
+              },
+              "sdkPath": {
+                "type": "string",
+                "description": "Path to Ren'Py SDK",
+                "default": "${config:renpyDebug.sdkPath}"
+              },
+              "debugPort": {
+                "type": "number",
+                "description": "Debug bridge TCP port",
+                "default": 14711
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": false
+              },
+              "showConsole": {
+                "type": "boolean",
+                "default": true,
+                "description": "Open a Ren'Py log console window (like the launcher). On Windows this uses python.exe in a visible console."
+              }
+            }
+          }
+        },
+        "configurationSnippets": [
+          {
+            "label": "Ren'Py Debug: Launch",
+            "description": "Launch and debug a Ren'Py project",
+            "body": {
+              "type": "renpy",
+              "request": "launch",
+              "name": "Debug Ren'Py",
+              "gameRoot": "${config:renpyDebug.gameRoot}",
+              "sdkPath": "${config:renpyDebug.sdkPath}",
+              "debugPort": "${config:renpyDebug.debugPort}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "package": "node esbuild.mjs --production",
+    "test": "vitest run",
+    "build": "npm run compile",
+    "vsix": "vsce package --allow-missing-repository --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/debugadapter": "^1.65.0",
+    "@vscode/debugprotocol": "^1.65.0",
+    "esbuild": "^0.27.3",
+    "typescript": "^5.3.0",
+    "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "@vscode/debugadapter": "^1.65.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "files.associations": {
+    "*.rpy": "renpy",
+    "*.rpym": "renpy"
+  },
+  "terminal.integrated.automationProfile.windows": {
+    "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+  "terminal.integrated.defaultProfile.windows": "PowerShell"
+}

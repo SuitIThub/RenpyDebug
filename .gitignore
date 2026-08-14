@@ -1,0 +1,8 @@
+node_modules/
+out/
+dist/
+*.vsix
+_ref-lang/
+*.json.bak
+renpy-*-research.json
+.cursor/
